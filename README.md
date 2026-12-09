@@ -98,7 +98,7 @@ includes those permissions.
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11 |
 | <a name="requirement_archive"></a> [archive](#requirement\_archive) | ~> 2.7 |
 | <a name="requirement_external"></a> [external](#requirement\_external) | ~> 2.3 |
@@ -108,7 +108,7 @@ includes those permissions.
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_archive"></a> [archive](#provider\_archive) | ~> 2.7 |
 | <a name="provider_external"></a> [external](#provider\_external) | ~> 2.3 |
 | <a name="provider_google"></a> [google](#provider\_google) | ~> 7.18 |
@@ -118,7 +118,7 @@ includes those permissions.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_cost_sources"></a> [cost\_sources](#input\_cost\_sources) | Cost sources to collect billing data from. For each one:<br/>  - billing\_table: The BigQuery billing export table, in '<project\_id>.<dataset\_id>.<table\_id>' format. | <pre>list(object({<br/>    billing_table = string<br/>  }))</pre> | `[]` | no |
 | <a name="input_infrastructure"></a> [infrastructure](#input\_infrastructure) | Project and resource infrastructure configuration:<br/>  - project\_id: ID of the GCP project to hold all resources.<br/>  - resource\_prefix: If set, prepended (with a dash) to all non-project resource identifiers. Max 14 characters.<br/>  - resource\_location: GCP region for Cloud Functions and associated resources (e.g. "us-central1").<br/>    Must be a region, not a multi-region string — storage buckets here are transient deployment staging only.<br/>  - create\_project: If set, the module creates the project; omit when supplying a pre-existing project.<br/>    - org\_id: Where to create the project (exclusive of folder\_id).<br/>    - folder\_id: Where to create the project (exclusive of org\_id).<br/>    - billing\_account\_id: Billing account responsible for any costs incurred.<br/>    - labels: Labels to apply to the project. | <pre>object({<br/>    project_id        = string<br/>    resource_prefix   = optional(string, "")<br/>    resource_location = string<br/>    # Presence of create_project signals that the module should create the project.<br/>    # Omit (null) when supplying a pre-existing project.<br/>    create_project = optional(object({<br/>      org_id             = optional(string)<br/>      folder_id          = optional(string)<br/>      billing_account_id = string<br/>      labels             = optional(map(string), {})<br/>    }))<br/>  })</pre> | n/a | yes |
 | <a name="input_integration_surface"></a> [integration\_surface](#input\_integration\_surface) | Stacklet-supplied integration configuration. Provided by Stacklet:<br/>  - trust\_aws: Workload identity federation trust configuration for Stacklet's AWS account.<br/>    - account\_id: The AWS account ID of the Stacklet deployment.<br/>    - assetdb\_role\_name: Name of the AWS role used by the asset database.<br/>    - execution\_role\_name: Name of the AWS role used by policy execution.<br/>    - platform\_role\_name: Name of the AWS role used by the platform.<br/>    - cost\_query\_role\_name: Name of the AWS role used for cost source queries.<br/>  - aws\_relay: Configuration for forwarding GCP events to Stacklet's AWS event bus.<br/>    - role\_arn: ARN of the AWS role used to publish events.<br/>    - bus\_arn: ARN of the AWS EventBridge bus to receive events. | <pre>object({<br/>    trust_aws = object({<br/>      account_id           = string<br/>      assetdb_role_name    = string<br/>      execution_role_name  = string<br/>      platform_role_name   = string<br/>      cost_query_role_name = string<br/>    })<br/>    aws_relay = object({<br/>      role_arn = string<br/>      bus_arn  = string<br/>    })<br/>  })</pre> | n/a | yes |
@@ -130,7 +130,7 @@ includes those permissions.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_access_blob"></a> [access\_blob](#output\_access\_blob) | All other outputs crammed into a single copy/pasteable value. |
 | <a name="output_cost_sources"></a> [cost\_sources](#output\_cost\_sources) | The location of each cost source table. |
 | <a name="output_infrastructure"></a> [infrastructure](#output\_infrastructure) | Core infrastructure details for this deployment. |

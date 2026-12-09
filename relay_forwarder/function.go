@@ -69,7 +69,7 @@ func init() {
 func forwardEvent(ctx context.Context, e cloudevents.Event) error {
 	ev, err := transformEvent(e)
 	if err != nil {
-		slog.Warn("Dropping unparseable event", "id", e.ID(), "err", err)
+		slog.Warn("Dropping unparsable event", "id", e.ID(), "err", err)
 		return nil // drop; a malformed event won't become parseable on retry
 	}
 
